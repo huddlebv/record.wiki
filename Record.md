@@ -705,7 +705,9 @@ The `AxiosRequestConfig` can be found [here](https://github.com/axios/axios#requ
 
 `save` automatically persists the fetched data to the store
 
-if `save` is true, `replace` will replace existing data found in the store with the newly fetched data
+If `save` is true, `replace` will replace existing data found in the store with the newly fetched data
+
+`source` is the resource key your elements may be nested under in the response body.
 
 
 ### Storing data
