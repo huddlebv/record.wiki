@@ -139,6 +139,8 @@ export default interface User extends UserInterface {}
 
 The interface should define the fields of a `User` and the constructor should reference these fields.
 
+The `static api` can be omitted if you are not planning on using [Services](https://github.com/huddlebv/record/wiki/Record#services-1). If you are however using Services, a `route` parameter can be provided to specify what route API calls on this model should be made to. Additionally, a `source` parameter can also be provided to specify what the resource key your elements may be nested under in the response body (default `''`).
+
 ### Accessors and mutators
 **Accessors** and **mutators** can be added to a model to create virtual properties.
 
