@@ -122,7 +122,9 @@ export default class User extends Model {
     this
   );
 
-  static api: UserService<User> = new UserService<User>(this.store);
+  static api: UserService<User> = new UserService<User>(this, this.store, {
+    route: 'users',
+  });
 }
 
 interface UserInterface {
@@ -289,8 +291,9 @@ A repository should reside in the "repositories" directory and should use the na
 _userRepository.ts_
 ```
 import Repository from "@/libs/orm/repository";
+import User from "../user";
 
-export default class UserRepository<T> extends Repository<T> {
+export default class UserRepository<T extends User> extends Repository<T> {
   // here goes your custom functions
 }
 ```
@@ -626,8 +629,9 @@ You can add a function to the UserRepository itself to handle this:
 _userRepository.ts_
 ```
 import Repository from "@/libs/orm/repository";
+import User from "../user";
 
-export default class UserRepository<T> extends Repository<T> {
+export default class UserRepository<T extends User> extends Repository<T> {
   lastThreeUsers(): User[] {
     return this.data.all().slice(-3);
   }
@@ -646,8 +650,9 @@ A service should reside in the "services" directory and should use the naming co
 _userService.ts_
 ```
 import Api from "@/libs/orm/api";
+import User from "../models/User";
 
-export default class UserService<T> extends Api<T> {
+export default class UserService<T extends User> extends Api<T> {
   // here goes your custom functions
 }
 ```
@@ -852,8 +857,9 @@ You can add a function to the UserService itself to handle this:
 _userService.ts_
 ```
 import Api from "@/libs/orm/api";
+import User from "../models/User";
 
-export default class UserService<T> extends Api<T> {
+export default class UserService<T extends User> extends Api<T> {
   saveFilteredDirkCourses(users: User[]) {
     return new Promise((resolve, reject) => {
       const filteredUsers = users.filter((user) => user.firstname === 'Dirk');
@@ -928,7 +934,9 @@ export default class User extends Model {
     this
   );
 
-  static api: UserService<User> = new UserService<User>(this.store);
+  static api: UserService<User> = new UserService<User>(this, this.store, {
+    route: 'users',
+  });
 }
 
 interface UserInterface {
@@ -972,7 +980,9 @@ export default class User extends Model {
     this
   );
 
-  static api: UserService<User> = new UserService<User>(this.store);
+  static api: UserService<User> = new UserService<User>(this, this.store, {
+    route: 'users',
+  });
 }
 
 interface UserInterface {
