@@ -11,16 +11,16 @@ Loose translated to fit our use case:
 We will look at a few problems that are often encountered when creating a large Vue production application, and how an ORM can help solves these issues. Do note that all these issues can be solved using different methods and do not necessarily **require** an ORM, but it definitely makes life a lot easier.
 
 ### Lots of data means lots of network calls
-Large applications, especially client side rendered ones, tend to make lots of different network calls. ORMs usually provide an interface to handle network calls, minimising duplicate code and providing error handling. After making a network call, the response usually needs to be parsed to a predefined model to allow for proper typing. ORMs also provide features to automate this process, further minimising the required code even more. Read more about making API calls using the ORM [here](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#fetching-data).
+Large applications, especially client side rendered ones, tend to make lots of different network calls. ORMs usually provide an interface to handle network calls, minimising duplicate code and providing error handling. After making a network call, the response usually needs to be parsed to a predefined model to allow for proper typing. ORMs also provide features to automate this process, further minimising the required code even more. Read more about making API calls using the ORM [here](https://github.com/huddlebv/record/wiki/Record#fetching-data).
 
 ### Managing data, how and where?
 Each model (i.e. a User or a Post) needs to have it data saved somewhere. There are countless of ways of doing this, for example fetching and then storing the data in a component itself, or creating (Pinia) stores for each model and creating some sort of array to store the data in.
 
 This in itself means duplicate code, although it admittedly does provide a more transparent way for developers to see where data is stored compared to an efficiently written ORM.
 
-However, one of the key features and real powers of an ORM lie in the reusable functions to retrieve and manipulate data stored in the ORM. For example, instead of having to write a function yourself that returns a filtered and ordered collection of data, you use the simple to use functions that the ORM provides to handle these cases. This provides multiple benefits, such as less duplicate code, less complexity for the developer and only one place where the logic of these functions resides, making it easy to change or add functions to the ORM when need be. Read more about retrieval and manipulation functions [here](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#retrieving-data).
+However, one of the key features and real powers of an ORM lie in the reusable functions to retrieve and manipulate data stored in the ORM. For example, instead of having to write a function yourself that returns a filtered and ordered collection of data, you use the simple to use functions that the ORM provides to handle these cases. This provides multiple benefits, such as less duplicate code, less complexity for the developer and only one place where the logic of these functions resides, making it easy to change or add functions to the ORM when need be. Read more about retrieval and manipulation functions [here](https://github.com/huddlebv/record/wiki/Record#retrieving-data).
 
-An ORM also provides an opinionated but structured way of placing code. For example, instead of building "queries" to retrieve data in your Vue components or store getters, an ORM encourages you to use a repository for these kinds of actions and services for defining specific network calls. This separates the logic (data handling or network calls) from your views (the components). More on repositories and services [here](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#retrieving-data).
+An ORM also provides an opinionated but structured way of placing code. For example, instead of building "queries" to retrieve data in your Vue components or store getters, an ORM encourages you to use a repository for these kinds of actions and services for defining specific network calls. This separates the logic (data handling or network calls) from your views (the components). More on repositories and services [here](https://github.com/huddlebv/record/wiki/Record#retrieving-data).
 
 ### Reusing data in different parts of the application
 Depending on the nature of the application, using shared data within the application can be of great value for minimising the amount of network calls made and thus improving the speed of the application. Our client often shares data between components and pages, and using an ORM makes this very, very easy. With Pinia, you'd have to import a specific store and calling `useStore` on that store inside of a computed before being able to access its data and functions. The ORM provides an even easier way of doing this, simple by importing the model that you need and.. well, that's it.
@@ -58,7 +58,7 @@ or
 
 Then you'll have to import the `setupRecord` function to setup the API.
 
-**Important:** this step is only necessary if you are planning to use [services](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#services-1).
+**Important:** this step is only necessary if you are planning to use [services](https://github.com/huddlebv/record/wiki/Record#services-1).
 
 _main.ts_
 ```
@@ -94,7 +94,7 @@ Repositories contain the data for each model within your application (imagine a 
 ### Services 
 Services provide reusable functions to make network calls and (automatically) parsing the response data to models and storing those in the repositories.
 
-Each model require **one** repository and optionally a service if you are planning on using the build-in [API of Record](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#services-1).
+Each model require **one** repository and optionally a service if you are planning on using the build-in [API of Record](https://github.com/huddlebv/record/wiki/Record#services-1).
 
 ## Models
 ### Defining a model
@@ -259,7 +259,7 @@ export default interface User extends UserInterface {}
 ```
 
 ### Fields that are an array of models
-Expanding on the documentation above in [Fields that are another model](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#fields-that-are-another-model), this is how you can define that a field inside your model is an array of some other model.
+Expanding on the documentation above in [Fields that are another model](https://github.com/huddlebv/record/wiki/Record#fields-that-are-another-model), this is how you can define that a field inside your model is an array of some other model.
 
 For this example, we will assume that a `User` has multiple `hobbies`, that are an array of the `Hobby` model:
 
@@ -553,7 +553,7 @@ User.store.save({
   });
 ```
 
-To see what "dataset" is about, see [Working with different datasets](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#working-with-different-datasets).
+To see what "dataset" is about, see [Working with different datasets](https://github.com/huddlebv/record/wiki/Record#working-with-different-datasets).
 
 ### Updating data
 Existing data can be updated using the same method as for inserting data.
@@ -585,11 +585,11 @@ User.store.save({
   });
 ```
 
-To see what "dataset" is about, see [Working with different datasets](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#working-with-different-datasets).
+To see what "dataset" is about, see [Working with different datasets](https://github.com/huddlebv/record/wiki/Record#working-with-different-datasets).
 
 ***
 
-Updating data can also be combined with [where](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#where-using-operators) functions:
+Updating data can also be combined with [where](https://github.com/huddlebv/record/wiki/Record#where-using-operators) functions:
 
 _Returns: instance|instance[]|null_
 
@@ -647,7 +647,7 @@ _Will delete Users with firstname Johnny_
 
 _Returns: void_
 
-Delete data by using [where](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#where-using-operators) functions:
+Delete data by using [where](https://github.com/huddlebv/record/wiki/Record#where-using-operators) functions:
 
 ```
 User.store.query().where('age', QueryOperator.GREATER_THAN, 12).where('age', QueryOperator.LESS_THAN, 18).delete();
@@ -698,7 +698,7 @@ User.store.all({dataset: 'friends'});
 
 Rupert will be returned! :)
 
-This configuration can be passed to **all** [repository functions](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#repositories-1).
+This configuration can be passed to **all** [repository functions](https://github.com/huddlebv/record/wiki/Record#repositories-1).
 
 ### Adding functions to a repository
 Although the functions listed above this section provide you ample ways of handling data, sometimes you might need custom logic that the ORM doesn't offer. For example, retrieving all users but returning just the last three.
@@ -758,7 +758,7 @@ onMounted(() => {
 });
 ```
 
-By default, the ORM tries to parse the response from the backend into instances of the model. For example, this API call will automatically parse the response into a list of users (or a single user if the response is not an array) and save them in the ORM. This means that you can immediately access the users using one of the ORM [retrieval functions](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#retrieving-data). By default, the ORM looks for the `data` key in the response as input that will be parsed to instances of models.
+By default, the ORM tries to parse the response from the backend into instances of the model. For example, this API call will automatically parse the response into a list of users (or a single user if the response is not an array) and save them in the ORM. This means that you can immediately access the users using one of the ORM [retrieval functions](https://github.com/huddlebv/record/wiki/Record#retrieving-data). By default, the ORM looks for the `data` key in the response as input that will be parsed to instances of models.
 
 ### Fetch configuration
 Things like automatic parsing can be configured per call to suit your use case.
@@ -775,7 +775,7 @@ User.api.get("users", {
 });
 ```
 
-To see what "dataset" is about, see [Working with different datasets](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#working-with-different-datasets-1).
+To see what "dataset" is about, see [Working with different datasets](https://github.com/huddlebv/record/wiki/Record#working-with-different-datasets-1).
 
 The `AxiosRequestConfig` can be found [here](https://github.com/axios/axios#request-config), but is usually used to pass either params or data to the endpoint.
 
@@ -811,7 +811,7 @@ onMounted(() => {
 
 _A POST request will be made to "users" and automatically persist it in the store_
 
-As third optional parameter for the `post()` method additional configuration can be given, see [configuration instructions](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#fetch-configuration).
+As third optional parameter for the `post()` method additional configuration can be given, see [configuration instructions](https://github.com/huddlebv/record/wiki/Record#fetch-configuration).
 
 ### Updating data using PUT
 A `PUT` request can be made using `User.api.put` and the data can (optionally) automatically update the existing record in the store. If no record exists (again, optionally) a new record will be instantiated.
@@ -839,10 +839,10 @@ onMounted(() => {
 
 _A PUT request will be made to "users" and automatically update/create the record in the store_
 
-As third optional parameter for the `put()` method additional configuration can be given, see [configuration instructions](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#fetch-configuration).
+As third optional parameter for the `put()` method additional configuration can be given, see [configuration instructions](https://github.com/huddlebv/record/wiki/Record#fetch-configuration).
 
 ### Updating data using PATCH
-The exact same instructions as [Updating data using PUT](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#updating-data-1) can be followed to perform a PATCH request, except the method that should be called is `User.api.patch()` instead of `User.api.put()`.
+The exact same instructions as [Updating data using PUT](https://github.com/huddlebv/record/wiki/Record#updating-data-1) can be followed to perform a PATCH request, except the method that should be called is `User.api.patch()` instead of `User.api.put()`.
 
 ### Deleting data
 A `DELETE` request can be made by using the `User.api.delete` method and the data can (optionally) automatically be deleted from the store.
@@ -928,7 +928,7 @@ User.store.all({dataset: 'friends'});
 
 Rupert will be returned! :)
 
-This configuration can be passed to **all** [service functions](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#services-1).
+This configuration can be passed to **all** [service functions](https://github.com/huddlebv/record/wiki/Record#services-1).
 
 ### Adding functions to a service
 Although the functions listed above this section provide you ample ways of interacting with an API, sometimes you might need custom logic that the ORM doesn't offer. For example, filtering out users that have the name Dirk before sending the data to the API. Obviously.
@@ -971,7 +971,7 @@ All methods that can be called in the service are: `get`, `post`, `put`, `patch`
 
 ## Relations
 ### Introduction
-In [Fields that are another model](https://github.com/huddlebv/record/wiki/Record-(Client-ORM)#fields-that-are-another-model) we talked about having a relation inside a model, for example a list of hobbies (`Hobby[]`) inside a `User`.
+In [Fields that are another model](https://github.com/huddlebv/record/wiki/Record#fields-that-are-another-model) we talked about having a relation inside a model, for example a list of hobbies (`Hobby[]`) inside a `User`.
 
 This method works when you want to access `user.hobbies`, for example:
 ```
