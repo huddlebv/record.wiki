@@ -419,18 +419,6 @@ User.store.query().where('image', QueryOperator.IS_NOT_NULL).get();
 
 ***
 
-Other functions instead of `get` that can be used:
-
-`first()` _returns: instance|null, parameters: number = 1_
-
-`last()` _returns: instance|null, parameters: number = 1_
-
-`exists()` _returns: boolean_
-
-`count()` _returns: number_
-
-***
-
 #### Where using functions
 
 Need a more advanced `where` that is (optionally) based on more than one field?
@@ -454,6 +442,18 @@ You can also add `or` conditions to your `wheres`, allowing you to receive a rec
 User.store.query().where('id', 1').orWhere('firstname', 'Johnny').get();
 ```
 _Returns all users where id is 1 or firstname is Johnny_
+
+***
+
+Other functions instead of `get` that can be used on `.query` are:
+
+`first()` _returns: instance|null, parameters: number = 1_
+
+`last()` _returns: instance|null, parameters: number = 1_
+
+`exists()` _returns: boolean_
+
+`count()` _returns: number_
 
 ### Inserting data
 To create a new instance of a model, the `save` function can be called:
