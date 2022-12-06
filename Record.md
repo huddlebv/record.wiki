@@ -449,6 +449,24 @@ _Returns all users where id is 1 or firstname is Johnny_
 
 ***
 
+#### Grouped where's
+
+_Returns: instance[]_
+
+You can group `where` and `orWhere` functions together to make more complex queries:
+
+```
+import Query from "huddle-record/lib/src/orm/query";
+
+User.store.query().where('age', 18)
+                  .where((user: User, query: Query<User>) => {
+                     query.where('role', 'admin').orWhere('role', 'moderator');
+                  }).get();
+```
+_Returns all users that are aged 18 and where their role is admin OR moderator_
+
+***
+
 #### orderBy
 
 _Returns: instance[]_
