@@ -444,6 +444,17 @@ User.store.query()
 ```
 _Returns all users with field firstname 'John' and field lastname 'Cena'_
 
+***
+
+#### orWhere
+
+You can also add `or` conditions to your `wheres`, allowing you to receive a record if it matches X `or` Y.
+
+```
+User.store.query().where('id', 1').orWhere('firstname', 'Johnny').get();
+```
+_Returns all users where id is 1 or firstname is Johnny_
+
 ### Inserting data
 To create a new instance of a model, the `save` function can be called:
 
