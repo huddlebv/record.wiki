@@ -392,7 +392,10 @@ _Returns: instance[]_
 
 Use the where function to retrieve instances from the store based on a condition
 
-`User.store.query().where('firstname', 'John').get();`
+```
+User.store.query().where('firstname', 'John')
+                   .get();
+```
 
 _Returns all users with field firstname 'John'_
 
@@ -443,7 +446,9 @@ _Returns: instance[]_
 You can also add `or` conditions to your `wheres`, allowing you to receive a record if it matches X `or` Y.
 
 ```
-User.store.query().where('id', 1').orWhere('firstname', 'Johnny').get();
+User.store.query().where('id', 1')
+                  .orWhere('firstname', 'Johnny')
+                  .get();
 ```
 _Returns all users where id is 1 or firstname is Johnny_
 
@@ -461,7 +466,8 @@ import Query from "huddle-record/lib/src/orm/query";
 User.store.query().where('age', 18)
                   .where((user: User, query: Query<User>) => {
                      query.where('role', 'admin').orWhere('role', 'moderator');
-                  }).get();
+                  })
+                  .get();
 ```
 _Returns all users that are aged 18 and where their role is admin OR moderator_
 
@@ -474,12 +480,14 @@ _Returns: instance[]_
 Use the orderBy function to order a a set of data to a specific key and direction.
 
 ```
-User.store.query().orderBy('firstname').get();
+User.store.query().orderBy('firstname')
+                  .get();
 ```
 _Returns "Adam", "Bernard", "Charlie"_
 
 ```
-User.store.query().orderBy('firstname', 'desc').get();
+User.store.query().orderBy('firstname', 'desc')
+                  .get();
 ```
 _Returns "Charlie", "Bernard", "Adam"_
 
