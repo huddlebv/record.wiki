@@ -328,7 +328,7 @@ _Returns all instances_
 
 #### First
 
-_Returns: instance|null_
+_Returns: instance|instance[]|null_
 
 Use the first function to retrieve the first instance in the store
 
@@ -346,7 +346,7 @@ _Return the first 5 users_
 
 #### Last
 
-_Returns: instance|null_
+_Returns: instance|instance[]|null_
 
 Use the last function to retrieve the last instance in the store
 
@@ -421,9 +421,9 @@ User.store.query().where('image', QueryOperator.IS_NOT_NULL).get();
 
 Other functions instead of `get` that can be used:
 
-`first()` _returns: instance|null_
+`first()` _returns: instance|null, parameters: number = 1_
 
-`last()` _returns: instance|null_
+`last()` _returns: instance|null, parameters: number = 1_
 
 `exists()` _returns: boolean_
 
