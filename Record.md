@@ -336,6 +336,12 @@ Use the first function to retrieve the first instance in the store
 
 _Returns the first user_
 
+A value can also be passed into `first()` to take the first `n` items, for example:
+
+`User.store.first(5);`
+
+_Return the first 5 users_
+
 ***
 
 #### Last
@@ -347,6 +353,12 @@ Use the last function to retrieve the last instance in the store
 `User.store.last();`
 
 _Returns the last user_
+
+A value can also be passed into `last()` to take the last `n` items, for example:
+
+`User.store.last(5);`
+
+_Return the last 5 users_
 
 ***
 
