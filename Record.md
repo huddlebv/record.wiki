@@ -421,6 +421,8 @@ User.store.query().where('image', QueryOperator.IS_NOT_NULL).get();
 
 #### Where using functions
 
+_Returns: instance[]_
+
 Need a more advanced `where` that is (optionally) based on more than one field?
 
 ```
@@ -436,6 +438,8 @@ _Returns all users with field firstname 'John' and field lastname 'Cena'_
 
 #### orWhere
 
+_Returns: instance[]_
+
 You can also add `or` conditions to your `wheres`, allowing you to receive a record if it matches X `or` Y.
 
 ```
@@ -446,6 +450,8 @@ _Returns all users where id is 1 or firstname is Johnny_
 ***
 
 #### orderBy
+
+_Returns: instance[]_
 
 Use the orderBy function to order a a set of data to a specific key and direction.
 
@@ -463,9 +469,9 @@ _Returns "Charlie", "Bernard", "Adam"_
 
 Other functions instead of `get` that can be used on `.query` are:
 
-`first()` _returns: instance|null, parameters: number = 1_
+`first()` _returns: instance|instance[]|null, parameters: number = 1_
 
-`last()` _returns: instance|null, parameters: number = 1_
+`last()` _returns: instance|instance[]|null, parameters: number = 1_
 
 `exists()` _returns: boolean_
 
