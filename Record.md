@@ -445,6 +445,22 @@ _Returns all users where id is 1 or firstname is Johnny_
 
 ***
 
+#### orderBy
+
+Use the orderBy function to order a a set of data to a specific key and direction.
+
+```
+User.store.query().orderBy('firstname').get();
+```
+_Returns "Adam", "Bernard", "Charlie"_
+
+```
+User.store.query().orderBy('firstname', 'desc').get();
+```
+_Returns "Charlie", "Bernard", "Adam"_
+
+***
+
 Other functions instead of `get` that can be used on `.query` are:
 
 `first()` _returns: instance|null, parameters: number = 1_
