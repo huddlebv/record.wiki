@@ -62,15 +62,16 @@ Then you'll have to import the `setupRecord` function to setup the API.
 
 _main.ts_
 ```
+import axios from "axios";
 import { setupRecord } from "huddle-record/lib/src/main";
 
 setupRecord({
   api: {
-    axiosConfig: {
-      baseURL: "https://my-json-server.typicode.com/typicode/demo/", // the default URL API calls will be made to
+    axiosInstance: axios.create({
+        baseURL: "https://my-json-server.typicode.com/typicode/demo/", // the default URL API calls will be made to
     },
-    source: "", // the default resource key your elements may be nested under in the response body
-    debug: {
+    source: "", // optional, the default resource key your elements may be nested under in the response body
+    debug: { // optional, to log requests and responses
       logRequest: false;
       logRequestHeaders: false;
       logRequestBody: false;
