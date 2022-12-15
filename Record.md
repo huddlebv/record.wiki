@@ -787,7 +787,7 @@ If `save` is true, `replace` will replace existing data found in the store with 
 `source` is the resource key your elements may be nested under in the response body.
 
 
-### Storing data
+### Storing data using POST
 A `POST` request can be made using `User.api.post` and the data can be (optionally) automatically persisted in the store.
 
 _UserIndex.vue_
