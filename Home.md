@@ -557,31 +557,27 @@ User.store.save({
 To see what "dataset" is about, see [Working with different datasets](https://github.com/huddlebv/record/wiki/Record#working-with-different-datasets).
 
 ### Updating data
-Existing data can be updated using the same method as for inserting data.
+Existing data can be updated using the `update` method
 
-_Returns: instance|instance[]|null_
+_Returns: instance|null_
 
 _UserUpdate.vue_
 ```
-User.store.save({
-  id: 4,
+User.store.update(4, {
   title: "Daemon",
 });
 ```
 
-_This updates (or creates, if the User does not already exist) the User with id 4_
+_This updates the User with id 4, setting the title to "Daemon"_
 
 ***
 
-Again, the same config can be applied:
+A dataset can also be applied:
 _UserUpdateWithConfig.vue_
 ```
-User.store.save({
-    id: 4,
+User.store.update(4, {
     firstname: "Daemon",
   }, {
-    save: true, // automatically persists data to the store
-    replace: true, // automatically overwrites existing data in the store
     dataset: 'all', // the key to specify the dataset
   });
 ```
