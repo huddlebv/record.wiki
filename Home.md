@@ -513,6 +513,8 @@ Other functions instead of `get` that can be used on `.query` are:
 
 `count()` _returns: number_
 
+***
+
 #### Query using datasets
 Queries also support datasets, for example:
 
