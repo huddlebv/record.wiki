@@ -509,6 +509,15 @@ Other functions instead of `get` that can be used on `.query` are:
 
 `count()` _returns: number_
 
+#### Query using datasets
+Queries also support datasets, for example:
+
+```
+User.store.query({dataset: 'friends'}).where('lastname', 'Jones').get();
+```
+
+To see what "dataset" is about, see [Working with different datasets](https://github.com/huddlebv/record/wiki/Record#working-with-different-datasets).
+
 ### Inserting data
 To create a new instance of a model, the `save` function can be called:
 
@@ -695,7 +704,7 @@ User.store.all({dataset: 'friends'});
 
 Rupert will be returned! :)
 
-This configuration can be passed to **all** [repository functions](https://github.com/huddlebv/record/wiki/Record#repositories-1) and using:
+This configuration can be passed to **all** [repository functions](https://github.com/huddlebv/record/wiki/Record#repositories-1) and queries using:
 
 ```
 User.store.query({dataset: 'friends'}).where('firstname', 'Rupert').get();
