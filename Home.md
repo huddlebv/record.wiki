@@ -501,7 +501,7 @@ User.store.query()
 ```
 _Returns "Charlie", "Bernard", "Adam"_
 
-Functions can also be passed to the orderBy function, for example:
+**Functions** can also be passed to the orderBy function, for example:
 
 ```
 User.store.query()
