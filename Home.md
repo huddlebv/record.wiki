@@ -492,12 +492,24 @@ User.store.query()
 ```
 _Returns "Adam", "Bernard", "Charlie"_
 
+An order can be specified in the second argument by passing `asc` or `desc`:
+
 ```
 User.store.query()
       .orderBy('firstname', 'desc')
       .get();
 ```
 _Returns "Charlie", "Bernard", "Adam"_
+
+Functions can also be passed to the orderBy function, for example:
+
+```
+User.store.query()
+      .orderBy((user: User) => user.profile.city)
+      .get();
+```
+
+_Returns users ordered by the city inside their profile data_
 
 ***
 
