@@ -695,7 +695,11 @@ User.store.all({dataset: 'friends'});
 
 Rupert will be returned! :)
 
-This configuration can be passed to **all** [repository functions](https://github.com/huddlebv/record/wiki/Record#repositories-1).
+This configuration can be passed to **all** [repository functions](https://github.com/huddlebv/record/wiki/Record#repositories-1) and using:
+
+```
+User.store.query({dataset: 'friends'}).where('firstname', 'Rupert').get();
+```
 
 ### Adding functions to a repository
 Although the functions listed above this section provide you ample ways of handling data, sometimes you might need custom logic that the ORM doesn't offer. For example, retrieving all users but returning just the last three.
