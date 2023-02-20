@@ -519,7 +519,7 @@ Other functions instead of `get` that can be used on `.query` are:
 
 `last()` _returns: instance|null_
 
-`take()` _returns: instance[]|null, parameters: amount = 1_ (must be followed by `.get()`)
+`limit()` _returns: instance[]|null, parameters: amount = 1_
 
 `exists()` _returns: boolean_
 
