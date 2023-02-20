@@ -329,7 +329,7 @@ _Returns all instances_
 
 #### First
 
-_Returns: instance|instance[]|null_
+_Returns: instance|null_
 
 Use the first function to retrieve the first instance in the store
 
@@ -337,29 +337,27 @@ Use the first function to retrieve the first instance in the store
 
 _Returns the first user_
 
-A value can also be passed into `first()` to take the first `n` items, for example:
-
-`User.store.first(5);`
-
-_Return the first 5 users_
-
 ***
+
+#### Take
+
+_Returns: instance[]|null, parameters: amount = 1_
+
+Use the take function to retrieve the first `n` amount of items from the store
+
+`User.store.take(5);`
+
+_Returns the first five users_
 
 #### Last
 
-_Returns: instance|instance[]|null_
+_Returns: instance|null_
 
 Use the last function to retrieve the last instance in the store
 
 `User.store.last();`
 
 _Returns the last user_
-
-A value can also be passed into `last()` to take the last `n` items, for example:
-
-`User.store.last(5);`
-
-_Return the last 5 users_
 
 ***
 
@@ -386,6 +384,10 @@ Use the `exists` function to see whether a instance exists in the stores based o
 _Return whether a User with id 1 exists in the store_
 
 ***
+
+### Retrieving data using queries
+
+Queries are chainable functions that allow you to get a finely grained set of data that suits your needs.
 
 #### Where using operators
 
@@ -501,9 +503,11 @@ _Returns "Charlie", "Bernard", "Adam"_
 
 Other functions instead of `get` that can be used on `.query` are:
 
-`first()` _returns: instance|instance[]|null, parameters: number = 1_
+`first()` _returns: instance|null_
 
-`last()` _returns: instance|instance[]|null, parameters: number = 1_
+`last()` _returns: instance|null_
+
+`take()` _returns: instance[]|null, parameters: amount = 1_
 
 `exists()` _returns: boolean_
 
