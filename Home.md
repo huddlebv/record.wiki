@@ -1033,12 +1033,15 @@ export default class User extends Model {
     this.firstname = map["firstname"];
     this.lastname = map["lastname"];
     this.description = map["description"];
-
-    this.setupRelation<Profile>(Profile, map["profile"]);
+    this.profile = map["profile"];
   }
 
   get profile(): Profile | null {
     return this.belongsTo<Profile>(Profile, this.profile_id);
+  }
+
+  set profile(value: any) {
+    this.setupRelation<Profile>(Profile, value);
   }
 
   // @ts-ignore
@@ -1079,12 +1082,15 @@ export default class User extends Model {
     this.firstname = map["firstname"];
     this.lastname = map["lastname"];
     this.description = map["description"];
-
-    this.setupRelation<Hobby>(Hobby, map["hobbies"]);
+    this.hobbies = map["hobbies"];
   }
 
   get hobbies(): Hobby[] | null {
     return this.hasMany<Hobby>(Hobby, "user_id");
+  }
+
+  set hobbies(value: any) {
+    this.setupRelation<Hobby>(Hobby, value);
   }
 
   // @ts-ignore
