@@ -576,7 +576,8 @@ User.store.save({
     firstname: "Leroy",
   }, {
     save: true, // automatically persists data to the store
-    replace: true, // automatically overwrites existing data in the store
+    replace: true, // automatically overwrites existing data in the store by making a new model and replacing the existing one
+    update: false, // overwrite only the data supplied, updating the existing model instead of replacing the existing one
     dataset: 'all', // the key to specify the dataset
   });
 ```
@@ -797,6 +798,7 @@ Configuration options look as follows:
 User.api.get("users", { 
   config: {}, // AxiosRequestConfig
   replace: true, // boolean
+  update: false, // boolean
   save: true, // boolean
   source: "data", // string or null
   dataset: 'all', // the key to specify the dataset
@@ -809,7 +811,9 @@ The `AxiosRequestConfig` can be found [here](https://github.com/axios/axios#requ
 
 `save` automatically persists the fetched data to the store
 
-If `save` is true, `replace` will replace existing data found in the store with the newly fetched data
+If `save` is true, `replace` will replace existing data found in the store with the newly fetched data by replacing the existing model with a newly instantiated one
+
+`update` also replaces existing data, but only the data that has been supplied. This setting **updates** the existing model instead of replacing it with a new model
 
 `source` is the resource key your elements may be nested under in the response body.
 
